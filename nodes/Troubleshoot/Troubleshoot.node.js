@@ -56,7 +56,8 @@ async function icmpPing(host, count, timeoutSec) {
 			packetsReceived: packetMatch ? parseInt(packetMatch[2], 10) : null,
 			packetLossPercent: packetMatch ? parseInt(packetMatch[3], 10) : null,
 		};
-		const rttMatch = stdout.match(new RegExp('(?:round-trip|rtt)\\s+min/avg/max\\s*=\\s*([0-9.]+)/([0-9.]+)/([0-9.]+)\\s*ms'));		if (rttMatch) {
+		const rttMatch = stdout.match(new RegExp('(?:round-trip|rtt)\\s+min/avg/max\\s*=\\s*([0-9.]+)/([0-9.]+)/([0-9.]+)\\s*ms'));		
+		if (rttMatch) {
 			stats.rttMin = parseFloat(rttMatch[1]);
 			stats.rttAvg = parseFloat(rttMatch[2]);
 			stats.rttMax = parseFloat(rttMatch[3]);
