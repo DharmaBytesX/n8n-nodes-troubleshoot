@@ -37,7 +37,7 @@ async function icmpPing(host, count, timeoutSec) {
 			stats.packetLossPercent = parseInt(packetMatch[3], 10);
 		}
 
-		const rttMatch = stdout.match(new RegExp('(?:round-trip|rtt)\s+min/avg/max\s*=\s*([0-9.]+)/([0-9.]+)/([0-9.]+)\s*ms'));
+		const rttMatch = stdout.match(/(?:round-trip|rtt)\s+min\/avg\/max\s*=\s*([0-9.]+)\/([0-9.]+)\/([0-9.]+)\s*ms/);
 		if (rttMatch) {
 			stats.rttMin = parseFloat(rttMatch[1]);
 			stats.rttAvg = parseFloat(rttMatch[2]);
